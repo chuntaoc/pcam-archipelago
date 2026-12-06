@@ -22,7 +22,7 @@
 <script id="aeml-guard">
 /* AEML, NTUST integrity guard. (c) 2026 AEML, NTUST */
 (function(){
-  var SIG = "dc15f273";
+  var SIG = "f651453b";
   function fnv(s){ var h = 0x811c9dc5; for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ("0000000" + h.toString(16)).slice(-8); }
   function check(){
     var core = document.getElementById("aeml-core");
@@ -406,6 +406,11 @@ body[data-lang="both"] .lx-slide .chips .en,body[data-lang="both"] .lx-slide .ke
   .ts-course{font-size:10.5px}
   .ts-sub{font-size:12px}
 }
+.lx-multi{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 4px}
+.lx-multi.hidden{display:none}
+.lx-multi .lx-go{font-size:17px;padding:.65em 1.4em;border-radius:999px;animation:pulse 1.6s ease-in-out infinite}
+body[data-lang="both"] .lx-multi .lx-go .en{display:inline;margin-left:.4em;font-size:.85em}
+@media (max-height:420px),(max-width:680px){.lx-multi .lx-go{font-size:13px;padding:.5em 1em}}
 
 </style>
 </head>
@@ -421,7 +426,7 @@ body[data-lang="both"] .lx-slide .chips .en,body[data-lang="both"] .lx-slide .ke
     <button class="isle-label open" data-isle="sem"><b><span class="zh">微光之島</span><span class="en">Glimmer Isle</span></b><small>SEM · <span class="zh">掃描式電子顯微鏡</span><span class="en">Scanning Electron Microscopy</span></small></button>
     <button class="isle-label open gate" data-isle="port"><b><span class="zh">星屑港</span><span class="en">Stardust Harbor</span></b><small>Midterm · <span class="zh">期中考</span><span class="en">Midterm Review</span></small></button>
     <button class="isle-label open" data-isle="mip"><b><span class="zh">汞之島</span><span class="en">Mercury Isle</span></b><small>MIP · <span class="zh">壓汞試驗</span><span class="en">Mercury Intrusion Porosimetry</span></small></button>
-    <button class="isle-label mist" data-isle="ga"><b><span class="zh">雲苔之庭</span><span class="en">Cloud-Moss Garden</span></b><small>GA · <span class="zh">霧中</span><span class="en">In the mist</span></small></button>
+    <button class="isle-label open" data-isle="ga"><b><span class="zh">雲苔之庭</span><span class="en">Cloud-Moss Garden</span></b><small>GA · <span class="zh">氣體吸附</span><span class="en">Gas Adsorption</span></small></button>
     <button class="isle-label mist" data-isle="ta"><b><span class="zh">熱之火山</span><span class="en">Ember Volcano</span></b><small>TA · <span class="zh">霧中</span><span class="en">In the mist</span></small></button>
     <button class="isle-label mist fog" data-isle="unk"><b><span class="zh">無名之霧</span><span class="en">Nameless Mist</span></b><small>? · <span class="zh">未來單元</span><span class="en">Future unit</span></small></button>
   </div>
@@ -529,12 +534,20 @@ body[data-lang="both"] .lx-slide .chips .en,body[data-lang="both"] .lx-slide .ke
       <p class="meta"><span class="zh">客串：汐里學姊、Hg 醬 · 5 關（含 Boss 墨水瓶魔像）· 單人</span><span class="en">Cameo: Shiori and Hg-chan · 5 stages incl. the Ink-Bottle Golem boss · single player</span></p>
       <a class="go" data-url="https://news.concrete.tw/2026/11/mercury-raiders.html"></a>
     </section>
-    <section data-isle="ga" data-icon="cloud" class="misty">
+    <section data-isle="ga" data-icon="cloud">
       <h2><span class="zh">雲苔之庭</span><span class="en">Cloud-Moss Garden</span></h2>
-      <p class="unit">Gas Adsorption · <span class="zh">氣體吸附</span></p>
-      <p class="hook"><span class="en">"One layer, then another…"</span><span class="zh">一層，再一層……</span></p>
-      <p class="mistnote"><span class="zh">這座島還在霧中，即將開放。</span><span class="en">This island is still in the mist. Coming soon.</span></p>
-      <p class="meta"><span class="zh">霧教授：「まだですよ。」</span><span class="en">Prof. Kiri: "Not yet."</span></p>
+      <p class="unit">Gas Adsorption · <span class="zh">氣體吸附與 BET 分析</span></p>
+      <p class="hook"><span class="en">"One layer, then another… now count them."</span><span class="zh">一層，再一層……現在，把它們數清楚。</span></p>
+      <p class="game"><span class="zh">遊戲 1：</span><span class="en">Game 1: </span>氮寶寶大冒險 Nini &amp; Nono's Adventure<span class="zh">（泡泡射擊）</span><span class="en"> (bubble shooter)</span></p>
+      <p class="game"><span class="zh">遊戲 2：</span><span class="en">Game 2: </span>吸附泡泡大冒險 Adsorb &amp; Pop!<span class="zh">（平台動作）</span><span class="en"> (platform action)</span></p>
+      <ul>
+        <li><span class="en">Specific surface area, degassing, 77 K, physisorption vs. chemisorption</span><span class="zh">比表面積、除氣前處理、77 K、物理吸附與化學吸附</span></li>
+        <li><span class="en">IUPAC isotherm types, Langmuir and BET (the P/P₀ 0.05–0.30 window, nₘ and C)</span><span class="zh">IUPAC 等溫線分類、Langmuir 與 BET（P/P₀ 0.05–0.30 線性區、nₘ 與 C）</span></li>
+        <li><span class="en">Kelvin equation, capillary condensation, hysteresis and ink-bottle pores, t-plot and micropores</span><span class="zh">Kelvin 方程式、毛細凝結、遲滯與墨水瓶孔、t-plot 與微孔</span></li>
+      </ul>
+      <p class="meta"><span class="zh">兩款遊戲任選，都支援 1–2 人與存檔；手機請橫向並開啟螢幕搖桿</span><span class="en">Pick either game; both support 1–2 players and saves. On a phone, hold it sideways and turn on the on-screen pad</span></p>
+      <a class="go" data-url="https://news.concrete.tw/2026/12/puz.html"><span class="zh">氮寶寶大冒險</span><span class="en">Nini &amp; Nono</span></a>
+      <a class="go" data-url="https://news.concrete.tw/2026/12/act-adsorb-pop.html"><span class="zh">吸附泡泡大冒險</span><span class="en">Adsorb &amp; Pop!</span></a>
     </section>
     <section data-isle="ta" data-icon="flame" class="misty">
       <h2><span class="zh">熱之火山</span><span class="en">Ember Volcano</span></h2>
@@ -605,8 +618,13 @@ body[data-lang="both"] .lx-slide .chips .en,body[data-lang="both"] .lx-slide .ke
     <p data-t="mip-s4"><span class="zh">山的陰影裡，一雙眼睛睜開，墨水瓶魔像正在扭曲數據。</span><span class="en">In the mountain's shadow a pair of eyes opens: the Ink-Bottle Golem is bending the data.</span></p>
     <p data-t="mip-n"><span class="en">Mercury will not wet the pore walls, so we must push it in. The pressure tells us the size of the door, not the size of the room behind it. Remember that.</span><span class="zh">汞不會潤濕孔壁，所以得用壓力把它推進去。壓力告訴我們的是「門」有多大，不是門後的「房間」有多大。記住這一點。</span></p>
     <p data-t="mip-q" data-who="merc"><span class="en">Wait, so a big room behind a tiny door counts as a tiny pore?!</span><span class="zh">等等，所以小門後面的大房間，會被算成小孔？！</span></p>
-    <p data-t="ga-s1"><span class="zh">霧中一片苔蘚，露珠一層一層地凝結。</span><span class="en">Moss in the mist; dew gathers, one layer after another.</span></p>
-    <p data-t="ga-n"><span class="en">One layer, then another… You'll count them one day.</span><span class="zh">一層，再一層……總有一天你會數清楚它們。</span></p>
+    <!-- GA -->
+    <p data-t="ga-s1"><span class="zh">霧散了。苔庭結起一層薄霜，溫度降到 77 K，氮寶寶尼尼與諾諾從杜瓦瓶裡飄了出來。</span><span class="en">The mist lifts. Frost settles on the moss garden at 77 K, and the N₂ twins Nini and Nono float out of the Dewar.</span></p>
+    <p data-t="ga-s2"><span class="zh">相對壓力 P/P₀ 上升：先鋪滿一層單層，再一層一層往上疊，那段綠色區間就是 BET 線性區。</span><span class="en">P/P₀ rises: first a monolayer, then layer upon layer. The green band is the BET window.</span></p>
+    <p data-t="ga-s3"><span class="zh">壓力再高，石縫裡的細孔突然灌滿凝結液，這是毛細凝結；降壓時，脫附曲線卻慢了一步，形成遲滯迴圈。</span><span class="en">Higher still, the narrow cracks suddenly fill with condensate: capillary condensation. On the way down, desorption lags behind and draws a hysteresis loop.</span></p>
+    <p data-t="ga-s4"><span class="zh">躲在表面裡的濕氣怪現身了，泡泡一顆顆把它包起來、啪地撞破！</span><span class="en">Mr. Damp, hiding in the surface, is flushed out, and the bubbles wrap him up and pop him!</span></p>
+    <p data-t="ga-n"><span class="en">Count the molecules in the first layer and you know the surface area. That is all BET really asks: how many N₂ does it take to cover this powder once?</span><span class="zh">數出第一層有多少分子，就知道比表面積。BET 問的其實只有一件事：要多少個 N₂，才能把這些粉末蓋滿一層？</span></p>
+    <p data-t="ga-q" data-who="aoi"><span class="en">So a spoonful of powder can have the area of a tennis court?</span><span class="zh">所以一小匙粉末，表面積可以有一座網球場那麼大？</span></p>
     <p data-t="ta-s1"><span class="zh">霧的後面，火山口閃過一陣紅光。</span><span class="en">Behind the mist, the crater flickers red.</span></p>
     <p data-t="ta-n"><span class="en">Turn up the heat and it will confess. But the volcano is still asleep.</span><span class="zh">加熱，它就會招供。不過，火山還在沉睡。</span></p>
     <p data-t="unk-s1"><span class="zh">一團沒有名字的霧，靜靜地停在海上。</span><span class="en">A nameless mist rests quietly on the sea.</span></p>
@@ -621,6 +639,7 @@ body[data-lang="both"] .lx-slide .chips .en,body[data-lang="both"] .lx-slide .ke
     <p class="quote"><span class="en">A smaller spot is not free: you pay for it in signal.</span><span class="zh">更小的束斑不是免費的，代價是訊號。</span></p>
     <p class="quote"><span class="en">Ask what the instrument saw before you ask what the material is.</span><span class="zh">先問儀器看見了什麼，再問材料是什麼。</span></p>
     <p class="quote"><span class="en">MIP measures the throat, not the pore body. Ink bottles will fool you if you let them.</span><span class="zh">MIP 量到的是喉道，不是孔體。一不小心，墨水瓶就會騙過你。</span></p>
+    <p class="quote"><span class="en">Adsorption happens on a surface; absorption happens inside. One letter, a whole different measurement.</span><span class="zh">ADsorption 發生在表面，ABsorption 發生在內部。差一個字母，就是完全不同的量測。</span></p>
     <p class="quote"><span class="en">Precision grows with √N: double it, and you count four times as long.</span><span class="zh">精度與 √N 成正比：要加倍，就得數四倍久。</span></p>
 
     <!-- omikuji results -->
@@ -636,6 +655,7 @@ body[data-lang="both"] .lx-slide .chips .en,body[data-lang="both"] .lx-slide .ke
     <p data-t="trk-sem"><span class="zh">微光花園圓舞曲</span><span class="en">Glimmer Garden Waltz</span></p>
     <p data-t="trk-port"><span class="zh">星屑祭（祭囃子）</span><span class="en">Stardust Festival (matsuri)</span></p>
     <p data-t="trk-mip"><span class="zh">汞流突襲（加壓進行曲）</span><span class="en">Mercury Raid (pressure march)</span></p>
+    <p data-t="trk-ga"><span class="zh">泡泡苔庭（波莎諾瓦）</span><span class="en">Bubble Moss Garden (bossa nova)</span></p>
     <p data-t="trk-mist"><span class="zh">霧中（都節）</span><span class="en">In the Mist (miyako-bushi)</span></p>
     <p data-t="fs-new"><span class="zh">這個瀏覽器無法在頁內全螢幕，已改開新分頁。</span><span class="en">This browser can't go fullscreen here, so the map opened in a new tab.</span></p>
     <p data-t="gpu-on"><span class="zh">WebGPU 運作中</span><span class="en">WebGPU active</span></p>
@@ -721,6 +741,7 @@ body[data-lang="both"] .lx-slide .chips .en,body[data-lang="both"] .lx-slide .ke
       <p class="lx-ready"><span class="zh">準備好了嗎？</span><span class="en">Ready?</span></p>
       <p class="lx-gamename"></p>
       <button id="lx-enter" class="primary big"><span class="zh">進入遊戲</span><span class="en">Enter the game</span> ▶</button>
+      <div class="lx-multi hidden"></div>
       <button id="lx-back"><span class="zh">回介紹卡</span><span class="en">Back to the card</span></button>
       <p class="lx-note"><span class="zh">遊戲會在新視窗開啟，地圖會留在這裡。</span><span class="en">The game opens in a new window; the map stays here.</span></p>
     </div>
@@ -798,6 +819,21 @@ body[data-lang="both"] .lx-slide .chips .en,body[data-lang="both"] .lx-slide .ke
         <p class="chips"><i><span class="zh">玻璃珠堆積體</span><span class="en">Glass-bead pack</span></i><i>OPC w/c 0.50</i><i>OPC w/c 0.35</i><i>LC3 w/c 0.50</i><i><span class="zh">Boss・墨水瓶迷宮</span><span class="en">Boss · Ink-Bottle Maze</span></i></p>
         <p><span class="zh">每關結算後從 7 張強化卡選一張，例如 dV/dlogD 透視鏡、精密步進器、通風櫥。Boss 戰中汞蒸氣警報響起時，答對安全題才能壓制魔像。手機可開啟螢幕搖桿。</span><span class="en">After each stage pick one of 7 power-up cards, such as the dV/dlogD Lens, the Precision Stepper or the Fume Hood. In the boss fight, answer the safety question when the mercury-vapour alarm sounds to pin the Golem down. Phones can turn on an on-screen gamepad.</span></p></div>
     </section>
+    <section data-isle="ga" data-game="氮寶寶大冒險 · 吸附泡泡大冒險 Adsorb &amp; Pop!">
+      <div class="sl" data-dur="9"><h4><span class="zh">序章 · 粉末城堡的危機</span><span class="en">Prologue · The crumbling castle</span></h4>
+        <p class="story"><span class="zh">粉粉王的新城翼一淋雨就粉化，元兇是躲在粉末巨大表面與孔隙裡的「濕氣怪」。要抓到它，得先知道這些粉末到底有多少表面。</span><span class="en">King Fenfen's new castle wing turns to powder after every rain. The culprit, Mr. Damp, hides in the powder's huge surface and pores. To catch him, first find out how much surface there really is.</span></p>
+        <p class="story"><span class="zh">雲苔之庭有兩扇門，兩款遊戲都能帶你完成一次完整的氣體吸附分析。</span><span class="en">The Cloud-Moss Garden has two gates, and either game takes you through a complete gas-adsorption analysis.</span></p></div>
+      <div class="sl" data-dur="10"><h4><span class="zh">你將學到</span><span class="en">What you will learn</span></h4>
+        <ul><li><span class="zh">比表面積、除氣前處理、77 K 與臨界溫度、物理吸附與化學吸附</span><span class="en">Specific surface area, degassing, 77 K and the critical temperature, physisorption vs. chemisorption</span></li>
+        <li><span class="zh">IUPAC 六種等溫線、Langmuir 與 BET：線性區 P/P₀ 0.05–0.30、單層量 nₘ、常數 C</span><span class="en">The six IUPAC isotherms, Langmuir and BET: the P/P₀ 0.05–0.30 window, monolayer capacity nₘ and the constant C</span></li>
+        <li><span class="zh">Kelvin 方程式與毛細凝結、H2 遲滯與墨水瓶孔、t-plot、Ar 與 CO₂ 探測微孔</span><span class="en">The Kelvin equation and capillary condensation, H2 hysteresis and ink-bottle pores, the t-plot, Ar and CO₂ probes for micropores</span></li></ul></div>
+      <div class="sl" data-dur="10"><h4><span class="zh">遊戲 1 · 氮寶寶大冒險</span><span class="en">Game 1 · Nini &amp; Nono's Adventure</span></h4>
+        <p><span class="zh">泡泡射擊。把 N₂ 泡泡射上天花板（固體表面），三顆同色就消除；P/P₀ 量表隨每一發上升，在 BET 線性區內消除得分加倍，★ 知識泡泡會觸發快問快答。六個世界：表面草原、黏黏雲村、冰霜山巔、層層之塔、孔隙迷宮、波波實驗室。</span><span class="en">A bubble shooter. Fire N₂ bubbles at the ceiling (the solid surface); three of a colour pop. The P/P₀ gauge rises with every shot, pops inside the BET window score double, and ★ bubbles trigger quizzes. Six worlds from the Surface Meadow to Dr. Bobo's Lab.</span></p>
+        <p class="keys">← → <span class="zh">瞄準</span><span class="en">aim</span> · ↑ / Space <span class="zh">發射</span><span class="en">fire</span> · ↓ <span class="zh">換泡泡</span><span class="en">swap</span> · <span class="zh">1–2 人，可線上對戰</span><span class="en">1–2 players, online versus</span></p></div>
+      <div class="sl" data-dur="10"><h4><span class="zh">遊戲 2 · 吸附泡泡大冒險</span><span class="en">Game 2 · Adsorb &amp; Pop!</span></h4>
+        <p><span class="zh">平台動作。選一位分子精靈（N₂ 尼特、Ar 雅兒、CO₂ 可可、He 赫莉），吐泡泡包住雜質怪再撞破；用壓力閥調 P/P₀，吸附層會變成能踩的階梯，走到量測站記錄數據點。五關：除氣前處理室、BET 黃金單層谷、中孔毛細迷宮、墨水瓶遲滯魔王、微孔極限試煉。</span><span class="en">A platformer. Pick a molecule spirit (Nit N₂, Ari Ar, Coco CO₂, Heli He), blow bubbles to trap impurity monsters and pop them, and use the valve to set P/P₀: adsorbed layers become stairs, and stations record your data points. Five stages from the Degas Chamber to the Micropore Trial.</span></p>
+        <p class="keys">← → <span class="zh">移動</span><span class="en">move</span> · Space <span class="zh">跳</span><span class="en">jump</span> · Z <span class="zh">吐泡泡</span><span class="en">blow</span> · ↑↓ <span class="zh">壓力閥</span><span class="en">valve</span> · X <span class="zh">換分子</span><span class="en">swap</span> · <span class="zh">可兩人合作、自製關卡</span><span class="en">2P co-op, level editor</span></p></div>
+    </section>
   </div>
 
   <!-- title screen -->
@@ -833,7 +869,7 @@ body[data-lang="both"] .lx-slide .chips .en,body[data-lang="both"] .lx-slide .ke
       <table class="set-table">
         <tr><th><span class="zh">語言</span><span class="en">Language</span></th><td class="seg" data-key="lang"><button data-v="zh">中文</button><button data-v="both">中文/English</button><button data-v="en">English</button></td></tr>
         <tr><th><span class="zh">背景音樂</span><span class="en">Music</span></th><td class="seg" data-key="bgm"><button data-v="0"><span class="zh">關閉</span><span class="en">Off</span></button><button data-v="1"><span class="zh">開啟</span><span class="en">On</span></button></td></tr>
-        <tr><th><span class="zh">曲目</span><span class="en">Track</span></th><td class="seg wrap" data-key="track"><button data-v="auto"><span class="zh">依場景轉換</span><span class="en">Follow the scene</span></button><button data-v="title"><span class="zh">序曲</span><span class="en">Prelude</span></button><button data-v="map"><span class="zh">測之海</span><span class="en">Sea of Measurement</span></button><button data-v="pa"><span class="zh">篩之梯田</span><span class="en">Sieve Terraces</span></button><button data-v="xrd"><span class="zh">布拉格夜曲</span><span class="en">Bragg Nocturne</span></button><button data-v="sem"><span class="zh">微光圓舞曲</span><span class="en">Glimmer Waltz</span></button><button data-v="port"><span class="zh">星屑祭</span><span class="en">Stardust Festival</span></button><button data-v="mip"><span class="zh">汞流突襲</span><span class="en">Mercury Raid</span></button><button data-v="mist"><span class="zh">霧中</span><span class="en">In the Mist</span></button></td></tr>
+        <tr><th><span class="zh">曲目</span><span class="en">Track</span></th><td class="seg wrap" data-key="track"><button data-v="auto"><span class="zh">依場景轉換</span><span class="en">Follow the scene</span></button><button data-v="title"><span class="zh">序曲</span><span class="en">Prelude</span></button><button data-v="map"><span class="zh">測之海</span><span class="en">Sea of Measurement</span></button><button data-v="pa"><span class="zh">篩之梯田</span><span class="en">Sieve Terraces</span></button><button data-v="xrd"><span class="zh">布拉格夜曲</span><span class="en">Bragg Nocturne</span></button><button data-v="sem"><span class="zh">微光圓舞曲</span><span class="en">Glimmer Waltz</span></button><button data-v="port"><span class="zh">星屑祭</span><span class="en">Stardust Festival</span></button><button data-v="mip"><span class="zh">汞流突襲</span><span class="en">Mercury Raid</span></button><button data-v="ga"><span class="zh">泡泡苔庭</span><span class="en">Bubble Moss</span></button><button data-v="mist"><span class="zh">霧中</span><span class="en">In the Mist</span></button></td></tr>
         <tr><th><span class="zh">音效</span><span class="en">Sound FX</span></th><td class="seg" data-key="sfx"><button data-v="0"><span class="zh">關閉</span><span class="en">Off</span></button><button data-v="1"><span class="zh">開啟</span><span class="en">On</span></button></td></tr>
         <tr><th><span class="zh">主音量</span><span class="en">Master volume</span></th><td><input type="range" min="0" max="100" data-key="vMaster"></td></tr>
         <tr><th><span class="zh">音樂音量</span><span class="en">Music volume</span></th><td><input type="range" min="0" max="100" data-key="vMusic"></td></tr>
@@ -864,7 +900,7 @@ body[data-lang="both"] .lx-slide .chips .en,body[data-lang="both"] .lx-slide .ke
         <div class="slot" data-isle="sem"><div class="seal"></div><span class="zh">微光之島</span><span class="en">Glimmer</span></div>
         <div class="slot" data-isle="port"><div class="seal"></div><span class="zh">星屑港</span><span class="en">Harbor</span></div>
         <div class="slot" data-isle="mip"><div class="seal"></div><span class="zh">汞之島</span><span class="en">Mercury</span></div>
-        <div class="slot locked" data-isle="ga"><div class="seal"></div><span class="zh">雲苔之庭</span><span class="en">Moss</span></div>
+        <div class="slot" data-isle="ga"><div class="seal"></div><span class="zh">雲苔之庭</span><span class="en">Moss</span></div>
         <div class="slot locked" data-isle="ta"><div class="seal"></div><span class="zh">熱之火山</span><span class="en">Ember</span></div>
       </div>
       <div class="panel-actions"><button class="primary" data-close><span class="zh">闔上</span><span class="en">Close</span></button></div>
@@ -922,7 +958,7 @@ body[data-lang="both"] .lx-slide .chips .en,body[data-lang="both"] .lx-slide .ke
 (function () {
 "use strict";
 var OWNER = "AEML, NTUST";
-var BUILD = "2026.11.03-a";
+var BUILD = "2026.12.07-a";
 
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -959,7 +995,7 @@ var ISLES = [
   { id: "sem",  x: 1000, y: 335, size: 300, state: "open", scene: "sem",  bell: 79, noren: "#7a3d5c", icon: "flower" },
   { id: "port", x: 1345, y: 440, size: 315, state: "open", scene: "port", bell: 81, noren: "#9a2e28", icon: "star" },
   { id: "mip",  x: 1235, y: 725, size: 285, state: "open", scene: "mip",  bell: 72, noren: "#4b5f78", icon: "drop" },
-  { id: "ga",   x: 865,  y: 745, size: 270, state: "mist", scene: "mist", bell: 67, noren: "#56657e", icon: "cloud" },
+  { id: "ga",   x: 865,  y: 745, size: 285, state: "open", scene: "ga",   bell: 67, noren: "#3f6b52", icon: "cloud" },
   { id: "ta",   x: 495,  y: 725, size: 270, state: "mist", scene: "mist", bell: 64, noren: "#56657e", icon: "flame" },
   { id: "unk",  x: 150,  y: 735, size: 230, state: "fog",  scene: "mist", bell: 62, noren: "#56657e", icon: "mist" }
 ];
@@ -1303,7 +1339,8 @@ var LANTERNS = {
   xrd: [[0.08, -0.08], [-0.12, 0.06], [0.16, 0.1]],
   sem: [[0.12, -0.04], [-0.1, 0.08], [0.2, 0.15]],
   port: [[-0.15, 0.2], [-0.05, 0.16], [0.08, -0.04], [-0.2, -0.06]],
-  mip: [[0.13, 0.02], [0.2, 0.02], [-0.02, -0.04]]
+  mip: [[0.13, 0.02], [0.2, 0.02], [-0.02, -0.04]],
+  ga: [[0.07, -0.19], [0.03, -0.13], [0.2, -0.17]]
 };
 var lanternLit = 1;
 function drawIsles(t) {
@@ -1542,6 +1579,16 @@ function startLaunch() {
   $(".lx-unit", L).innerHTML = cs.querySelector(".unit").innerHTML;
   $(".lx-gamename", L).textContent = src.getAttribute("data-game");
   $(".lx-final", L).classList.add("hidden");
+  var gos = $$('#cards section[data-isle="' + isle.id + '"] a.go'), multi = $(".lx-multi", L);
+  multi.innerHTML = "";
+  if (gos.length > 1) {
+    gos.forEach(function (a, k) {
+      var b = document.createElement("button"); b.className = "primary lx-go"; b.innerHTML = a.innerHTML + " &#9654;";
+      b.addEventListener("click", function () { openGame(k); closeLaunch(true); });
+      multi.appendChild(b);
+    });
+  }
+  multi.classList.toggle("hidden", gos.length < 2); $("#lx-enter").classList.toggle("hidden", gos.length > 1);
   var sl = $(".lx-slide", L); sl.classList.remove("show"); sl.innerHTML = "";
   L.classList.remove("phase2", "final", "hidden");
   LX.slides = $$(".sl", src); LX.starts = []; var acc = 5.5;
@@ -1579,16 +1626,16 @@ function showLaunchFinal() {
   $("#launch").classList.add("phase2", "final");
   $("#launch .lx-final").classList.remove("hidden");
   sfx("chime");
-  setTimeout(function () { var b = $("#lx-enter"); if (b) b.focus({ preventScroll: true }); }, 300);
+  setTimeout(function () { var b = $(".lx-multi .lx-go") || $("#lx-enter"); if (b && b.offsetParent) b.focus({ preventScroll: true }); }, 300);
 }
 function closeLaunch(reopenCard) {
   $("#launch").classList.add("hidden");
   mode = "card";
   if (reopenCard) { var card = $("#card"); card.classList.remove("hidden", "leaving"); }
 }
-function openGame() {
+function openGame(idx) {
   var isle = cut.isle; if (!isle) return;
-  var a = $('#cards section[data-isle="' + isle.id + '"] a.go');
+  var a = $$('#cards section[data-isle="' + isle.id + '"] a.go')[idx || 0];
   var url = a && a.getAttribute("data-url"); if (!url) return;
   sfx("door");
   var w = window.open(url, "_blank");
@@ -1607,6 +1654,9 @@ function lxSpawn(e) {
   } else if (id === "port") {
     if (e > LX.next) { LX.next = e + 1.2 + r() * 1.4; var fx = w * (0.15 + r() * 0.7), fy = h * (0.15 + r() * 0.3), col = ["255,214,140", "242,184,198", "235,110,95", "200,230,255"][Math.floor(r() * 4)]; for (var q = 0; q < 46; q++) { var a = q / 46 * 6.283, sp = 90 + r() * 70; P.push({ k: "spark", x: fx, y: fy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1.8, age: 0, c: col }); } sfx("pop"); }
     if (r() < 0.15) P.push({ k: "lantern", x: r() * w, y: h + 20, vx: (r() - 0.5) * 6, vy: -(14 + r() * 12), life: 30, ph: r() * 6 });
+  } else if (id === "ga") {
+    if (r() < 0.12) { var bs = 6 + r() * 16; P.push({ k: "bub", x: r() * w, y: h + bs, vx: (r() - 0.5) * 8, vy: -(22 + r() * 30), s: bs, life: 6 + r() * 8, ph: r() * 6, c: ["150,205,235", "170,225,190", "235,200,225", "250,232,160"][Math.floor(r() * 4)] }); }
+    if (r() < 0.15) P.push({ k: "glint", x: r() * w, y: r() * h * 0.7, life: 1.4, age: 0, s: 2 + r() * 4 });
   } else if (id === "mip") {
     if (r() < 0.07) P.push({ k: "bead", x: r() * w, y: -20, vx: (r() - 0.5) * 50, vy: 40 + r() * 60, s: 3 + r() * 7, life: 16, b: 0 });
     if (r() < 0.04) P.push({ k: "ring", x: w * (0.1 + r() * 0.8), y: h * (0.55 + r() * 0.35), life: 2.2, age: 0 });
@@ -1647,6 +1697,11 @@ function drawLaunchFx(e) {
       var bg = g.createRadialGradient(p.x - p.s * 0.35, p.y - p.s * 0.4, 0, p.x, p.y, p.s);
       bg.addColorStop(0, "rgba(255,255,255,0.98)"); bg.addColorStop(0.5, "rgba(190,198,212,0.95)"); bg.addColorStop(1, "rgba(95,104,122,0.95)");
       g.fillStyle = bg; g.beginPath(); g.ellipse(p.x, p.y, p.s * (p.b && p.vy < 0 && p.y > floor - p.s * 1.3 ? 1.15 : 1), p.s * (p.b && p.vy < 0 && p.y > floor - p.s * 1.3 ? 0.85 : 1), 0, 0, 7); g.fill();
+    }
+    else if (p.k === "bub") {
+      var bx = p.x + Math.sin(e * 1.6 + p.ph) * 10, popAt = p.life - 0.25;
+      if (p.age > popAt) { var pq = (p.age - popAt) / 0.25; g.strokeStyle = "rgba(255,255,255," + (0.8 * (1 - pq)).toFixed(2) + ")"; g.lineWidth = 1.2; for (var sp2 = 0; sp2 < 8; sp2++) { var aa2 = sp2 / 8 * 6.283; g.beginPath(); g.moveTo(bx + Math.cos(aa2) * p.s * (0.8 + pq), p.y + Math.sin(aa2) * p.s * (0.8 + pq)); g.lineTo(bx + Math.cos(aa2) * p.s * (1.1 + pq * 1.4), p.y + Math.sin(aa2) * p.s * (1.1 + pq * 1.4)); g.stroke(); } if (!p.popped) { p.popped = 1; if (p.s > 14 && Math.random() < 0.6) sfx("bubble", Math.floor(Math.random() * 8)); } }
+      else { var bg2 = g.createRadialGradient(bx - p.s * 0.35, p.y - p.s * 0.35, 0, bx, p.y, p.s); bg2.addColorStop(0, "rgba(255,255,255,0.75)"); bg2.addColorStop(0.6, "rgba(" + p.c + ",0.18)"); bg2.addColorStop(1, "rgba(" + p.c + ",0.55)"); g.fillStyle = bg2; g.beginPath(); g.arc(bx, p.y, p.s, 0, 7); g.fill(); g.strokeStyle = "rgba(255,255,255,0.6)"; g.lineWidth = 1; g.stroke(); }
     }
     else if (p.k === "ring") { var q2 = p.age / p.life; g.strokeStyle = "rgba(200,212,232," + (0.6 * (1 - q2)).toFixed(2) + ")"; g.lineWidth = 1.5; g.beginPath(); g.ellipse(p.x, p.y, 8 + q2 * 70, 3 + q2 * 18, 0, 0, 7); g.stroke(); }
     else if (p.k === "lantern") { var fl = 0.7 + 0.3 * Math.sin(e * 3 + p.ph); var lg = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, 22); lg.addColorStop(0, "rgba(255,206,120," + (0.6 * fl).toFixed(2) + ")"); lg.addColorStop(1, "rgba(255,206,120,0)"); g.fillStyle = lg; g.beginPath(); g.arc(p.x, p.y, 22, 0, 7); g.fill(); g.fillStyle = "rgba(255,236,190,0.95)"; g.fillRect(p.x - 4, p.y - 6, 8, 10); }
@@ -1889,15 +1944,91 @@ FX.mip = function (i, t) {
   }
 };
 FX.ga = function (i, t) {
-  var cx = i.x, cy = i.y, R = i.size / 2;
-  if (!FX._ga) FX._ga = prand(41, 90, function (r) { return { a: r() * Math.PI * 2, d: Math.sqrt(r()), l: Math.floor(r() * 4) }; });
+  var cx = i.x, cy = i.y, R = i.size / 2, k;
+  if (!FX._ga) FX._ga = prand(41, 110, function (r) { return { a: r() * Math.PI * 2, d: Math.sqrt(r()), l: Math.floor(r() * 4) }; });
+  if (i.state !== "open") {
+    FX._ga.forEach(function (d) {
+      var e0 = t - (0.8 + d.l * 1.1); if (e0 < 0) return;
+      var x0 = cx + Math.cos(d.a) * d.d * R * 0.55, y0 = cy - R * 0.05 + Math.sin(d.a) * d.d * R * 0.38 - d.l * 3, a0 = Math.min(1, e0 * 2) * 0.9;
+      var g0 = ctx.createRadialGradient(x0, y0, 0, x0, y0, 5); g0.addColorStop(0, "rgba(255,255,255," + a0.toFixed(2) + ")"); g0.addColorStop(1, "rgba(220,240,235,0)");
+      ctx.fillStyle = g0; ctx.beginPath(); ctx.arc(x0, y0, 5, 0, 7); ctx.fill();
+    });
+    return;
+  }
+  tint(t, 0.2, "rgba(40,70,90,");
+  /* frost at 77 K */
+  var fr = clamp(t / 2, 0, 1);
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  var fg = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 0.9); fg.addColorStop(0, "rgba(190,225,245," + (0.12 * fr).toFixed(3) + ")"); fg.addColorStop(1, "rgba(190,225,245,0)");
+  ctx.fillStyle = fg; ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.9, R * 0.65, 0, 0, 7); ctx.fill(); ctx.restore();
+  /* P/P0: 0 -> 0.95 over 3..9 s, then back to 0.5 */
+  var PP = t < 3 ? 0 : t < 8.6 ? 0.95 * ease((t - 3) / 5.6) : Math.max(0.45, 0.95 - (t - 8.6) * 0.35);
+  var layers = PP <= 0 ? 0 : (function (x) { var c = 60; return c * x / ((1 - x) * (1 - x + c * x)); })(Math.min(PP, 0.9));
+  /* adsorbed layers on the moss: dew beads stacked by layer */
   FX._ga.forEach(function (d) {
-    var e = t - (0.8 + d.l * 1.1); if (e < 0) return;
-    var x = cx + Math.cos(d.a) * d.d * R * 0.55, y = cy - R * 0.05 + Math.sin(d.a) * d.d * R * 0.38 - d.l * 3;
-    var a = Math.min(1, e * 2) * 0.9;
-    var g = ctx.createRadialGradient(x, y, 0, x, y, 5); g.addColorStop(0, "rgba(255,255,255," + a.toFixed(2) + ")"); g.addColorStop(1, "rgba(220,240,235,0)");
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+    var on = clamp(layers - d.l, 0, 1); if (on <= 0) return;
+    var x = cx + Math.cos(d.a) * d.d * R * 0.62, y = cy - R * 0.02 + Math.sin(d.a) * d.d * R * 0.42 - d.l * 3.2;
+    var col = ["200,235,255", "170,225,200", "250,232,160", "235,200,225"][d.l];
+    var g = ctx.createRadialGradient(x - 1, y - 1, 0, x, y, 4.2); g.addColorStop(0, "rgba(255,255,255," + (0.95 * on).toFixed(2) + ")"); g.addColorStop(1, "rgba(" + col + "," + (0.5 * on).toFixed(2) + ")");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 3.6 * on, 0, 7); ctx.fill();
   });
+  /* capillary condensation in the stone cracks (7..) */
+  var cond = t < 6.8 ? 0 : clamp((t - 6.8) / 0.8, 0, 1);
+  [[-0.2, 0.12], [0.16, 0.24], [-0.05, 0.36]].forEach(function (c, j) {
+    var x = cx + c[0] * i.size, y = cy + c[1] * i.size;
+    ctx.strokeStyle = "rgba(40,50,60,0.5)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 10, y); ctx.quadraticCurveTo(x, y + 5, x + 10, y - 1); ctx.stroke();
+    var lvl = clamp(cond * 1.4 - j * 0.2, 0, 1);
+    if (lvl > 0) { ctx.strokeStyle = "rgba(140,200,240," + (0.9 * lvl).toFixed(2) + ")"; ctx.lineWidth = 3.4 * lvl; ctx.beginPath(); ctx.moveTo(x - 10, y); ctx.quadraticCurveTo(x, y + 5, x + 10, y - 1); ctx.stroke(); }
+  });
+  /* P/P0 gauge (left): a vertical tube with the BET band */
+  var ga = clamp((t - 2.4) * 1.5, 0, 1);
+  if (ga > 0) {
+    var gx = cx - R * 1.18, gy = cy - R * 0.45, gh = R * 0.9, gw = R * 0.09;
+    ctx.globalAlpha = ga;
+    ctx.fillStyle = "rgba(250,247,240,0.92)"; ctx.strokeStyle = "#2b3a55"; ctx.lineWidth = 1.6;
+    ctx.fillRect(gx - gw / 2, gy, gw, gh); ctx.strokeRect(gx - gw / 2, gy, gw, gh);
+    ctx.fillStyle = "rgba(80,190,120,0.35)"; ctx.fillRect(gx - gw / 2, gy + gh * (1 - 0.30), gw, gh * 0.25);
+    ctx.fillStyle = "rgba(74,144,226,0.85)"; ctx.fillRect(gx - gw / 2 + 2, gy + gh * (1 - PP), gw - 4, gh * PP);
+    ctx.fillStyle = "#2b3a55"; ctx.font = "bold " + Math.round(R * 0.07) + "px serif"; ctx.textAlign = "center"; ctx.fillText("P/P0", gx, gy - 6);
+    ctx.globalAlpha = 1;
+  }
+  /* isotherm panel (right): Type IV with H2-style loop */
+  var ia = clamp((t - 3) * 1.5, 0, 1);
+  if (ia > 0) {
+    var bx = cx + R * 1.0, by = cy - R * 0.3, bw = R * 0.66, bh = R * 0.42;
+    ctx.globalAlpha = ia * 0.92;
+    ctx.fillStyle = "rgba(250,247,240,0.88)"; ctx.fillRect(bx - 6, by - 6, bw + 12, bh + 12);
+    ctx.fillStyle = "rgba(80,190,120,0.25)"; ctx.fillRect(bx + 0.05 * bw, by, 0.25 * bw, bh);
+    ctx.strokeStyle = "#2b3a55"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.stroke();
+    var iso = function (x, des) { var c = 60, xm = Math.min(x, 0.9), v = 0.18 * c * xm / ((1 - xm) * (1 - xm + c * xm)); var step = des ? 1 / (1 + Math.exp(-(x - 0.48) * 40)) : 1 / (1 + Math.exp(-(x - 0.7) * 40)); return Math.min(1, v * 0.45 + step * 0.45 + (x > 0.9 ? (x - 0.9) * 1 : 0)); };
+    var upto = t < 8.6 ? PP : 0.95;
+    ctx.strokeStyle = "#4a6fa5"; ctx.lineWidth = 2; ctx.beginPath();
+    for (k = 0; k <= 60 * upto / 0.95; k++) { var x = k / 60 * 0.95, X = bx + x * bw, Y = by + bh - iso(x, false) * bh * 0.92; if (k === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); }
+    ctx.stroke();
+    if (t >= 8.6) { ctx.strokeStyle = "#d9534f"; ctx.beginPath(); for (k = 0; k <= 60; k++) { var x2 = 0.95 - k / 60 * (0.95 - PP), X2 = bx + x2 * bw, Y2 = by + bh - iso(x2, true) * bh * 0.92; if (k === 0) ctx.moveTo(X2, Y2); else ctx.lineTo(X2, Y2); } ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  /* Nini & Nono, the N2 twins (two joined spheres) */
+  if (t < 9.8) {
+    var f = easeOut(clamp(t / 2.4, 0, 1));
+    [[-1, "120,180,235"], [1, "150,210,170"]].forEach(function (tw, j) {
+      var x = lerp(cx - R * 0.95, cx - R * (0.35 - j * 0.18), f) + Math.sin(t * 2 + j) * 4, y = cy - R * (0.22 - j * 0.08) + Math.sin(t * 2.6 + j * 2) * 5;
+      for (var q = 0; q < 2; q++) { var ax = x + (q ? 7 : -7), gg = ctx.createRadialGradient(ax - 3, y - 3, 0, ax, y, 9.5); gg.addColorStop(0, "rgba(255,255,255,0.95)"); gg.addColorStop(1, "rgba(" + tw[1] + ",0.9)"); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(ax, y, 9, 0, 7); ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = 1; ctx.stroke(); }
+      ctx.fillStyle = "#2b3a55"; ctx.beginPath(); ctx.arc(x - 9, y - 1, 1.6, 0, 7); ctx.arc(x - 4, y - 1, 1.6, 0, 7); ctx.fill();
+    });
+  }
+  /* Mr. Damp gets bubbled and popped (10..) */
+  if (t > 9.6) {
+    var e = t - 9.6, mx = cx + R * 0.05, my = cy - R * 0.1 - Math.min(e, 1.2) * 14;
+    var wrap = clamp(e / 0.8, 0, 1), popT = e - 1.7;
+    if (popT < 0) {
+      ctx.fillStyle = "rgba(90,110,140,0.9)"; ctx.beginPath(); ctx.moveTo(mx, my - 11); ctx.quadraticCurveTo(mx + 10, my + 2, mx, my + 8); ctx.quadraticCurveTo(mx - 10, my + 2, mx, my - 11); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(mx - 3, my, 1.6, 0, 7); ctx.arc(mx + 3, my, 1.6, 0, 7); ctx.fill();
+      if (wrap > 0) { ctx.strokeStyle = "rgba(255,255,255," + (0.85 * wrap).toFixed(2) + ")"; ctx.lineWidth = 1.6; ctx.fillStyle = "rgba(170,225,200," + (0.25 * wrap).toFixed(2) + ")"; ctx.beginPath(); ctx.arc(mx, my, 18 * (0.6 + 0.4 * wrap), 0, 7); ctx.fill(); ctx.stroke(); }
+    } else if (popT < 1.4) {
+      for (k = 0; k < 12; k++) { var a = k / 12 * 6.283, rr = 14 + popT * 40; star(mx + Math.cos(a) * rr, my + Math.sin(a) * rr, 3, "rgba(255,236,170," + (1 - popT / 1.4).toFixed(2) + ")", t + k); }
+    }
+  }
 };
 FX.ta = function (i, t) {
   var cx = i.x - i.size * 0.03, cy = i.y - i.size * 0.2, p = 0.5 + 0.5 * Math.sin(t * 2.4);
@@ -2018,6 +2149,12 @@ function startCloseup() {
       schedule(8.2, function () { sfx("bell", 88); });
       schedule(10.0, function () { sfx("rumble"); });
     }
+    if (id === "ga") {
+      schedule(0.5, function () { sfx("frost"); });
+      [3.4, 4.2, 5.0, 5.8].forEach(function (tt, k) { schedule(tt, function () { sfx("bubble", k); }); });
+      schedule(7.2, function () { sfx("drop"); }); schedule(7.6, function () { sfx("drop"); });
+      [10.2, 10.6, 11.0, 11.3].forEach(function (tt, k) { schedule(tt, function () { sfx("bubble", 4 + k); }); });
+    }
   } else {
     schedule(0.1, function () { showShot(id + "-s1"); });
     if (S.hints) schedule(1.5, function () { sayKey(id + "-n", 4300); });
@@ -2092,7 +2229,7 @@ function stampIsle() {
   if (!P.stamps[isle.id]) {
     P.stamps[isle.id] = 1; save(); refreshStamps();
     st.classList.add("done", "pop"); sfx("stamp");
-    var all = ["pa", "xrd", "sem", "port", "mip"].every(function (k) { return P.stamps[k]; });
+    var all = ["pa", "xrd", "sem", "port", "mip", "ga"].every(function (k) { return P.stamps[k]; });
     if (S.hints) sayKey(all ? "all-stamped" : "stamped", 3200);
   } else { st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop"); sfx("stamp"); }
 }
@@ -2489,7 +2626,7 @@ var TRACKS = ["koto", "piano", "flute", "shamisen", "bass", "pad", "bell", "box"
 var PAN = { koto: -0.45, piano: 0.18, flute: 0.32, shamisen: -0.22, bass: 0, pad: 0, bell: 0.55, box: -0.6 };
 var REV = { koto: 0.35, piano: 0.3, flute: 0.45, shamisen: 0.2, bass: 0.05, pad: 0.5, bell: 0.6, box: 0.5, drums: 0.15 };
 var HIRA = [0, 2, 3, 7, 8], YO = [0, 2, 5, 7, 9], MAJP = [0, 2, 4, 7, 9], MINYO = [0, 3, 5, 7, 10], MIYAKO = [0, 1, 5, 7, 8], DORIAN = [0, 2, 3, 5, 7, 9, 10], LYDIAN = [0, 2, 4, 6, 7, 9, 11];
-var TRACK_IDS = ["title", "map", "pa", "xrd", "sem", "port", "mip", "mist"];
+var TRACK_IDS = ["title", "map", "pa", "xrd", "sem", "port", "mip", "ga", "mist"];
 var SCENES = {
   title: { style: "ambient", bpm: 62, root: 62, scale: YO, prog: [0, 3, 1, 4], lead: "flute", leadOct: 4, counter: "koto", rhythm: [8, 12, 16, 6, 8], rest: 0.1,
     mix: { koto: 0.75, piano: 0.3, flute: 0.65, shamisen: 0, bass: 0.4, pad: 0.75, bell: 0.45, box: 0.35, drums: 0.3 },
@@ -2512,6 +2649,9 @@ var SCENES = {
   mip: { style: "march", bpm: 118, root: 62, scale: HIRA, prog: [0, 0, 3, 2, 0, 0, 4, 3], lead: "piano", leadOct: 4, counter: "koto", rhythm: [2, 2, 1, 1, 4, 2, 3], rest: 0.14,
     mix: { koto: 0.6, piano: 0.75, flute: 0.35, shamisen: 0.45, bass: 0.9, pad: 0.45, bell: 0.5, box: 0.45, drums: 0.85 },
     drum: { kick: "x.....x...x.....", snare: "....x.......x..x", hat: "x.xxx.xxx.xxx.xx", wood: "x...x...x...x..." }, fill: "snare" },
+  ga: { style: "bossa", bpm: 100, swing: 0.25, root: 65, scale: MAJP, prog: [0, 3, 1, 4, 0, 3, 2, 4], lead: "flute", leadOct: 4, counter: "box", rhythm: [2, 3, 3, 2, 4, 1, 6], rest: 0.18,
+    mix: { koto: 0.45, piano: 0.7, flute: 0.7, shamisen: 0, bass: 0.8, pad: 0.4, bell: 0.45, box: 0.6, drums: 0.6 },
+    drum: { kick: "x..x....x..x....", wood: "x..x..x...x..x..", shaker: "xxxxxxxxxxxxxxxx", brush: "....x.......x..." } },
   mist: { style: "mist", bpm: 52, root: 57, scale: MIYAKO, prog: [0, 3, 2, 0], lead: "flute", leadOct: 3, counter: "", rhythm: [12, 16, 8, 6], rest: 0.25,
     mix: { koto: 0.5, piano: 0.15, flute: 0.7, shamisen: 0, bass: 0.35, pad: 0.85, bell: 0.35, box: 0.1, drums: 0.35 },
     drum: { taiko: "x..............." } }
@@ -2566,6 +2706,7 @@ function buildLoop(name) {
     else if (st === "waltz") add(base, "bass", R2, 4, 0.8);
     else if (st === "matsuri") { add(base, "bass", R2, 3, 0.85); add(base + 4, "bass", F2, 3, 0.7); add(base + 8, "bass", R2 + 12, 3, 0.75); add(base + 12, "bass", F2, 3, 0.7); }
     else if (st === "mist" && b % 2 === 0) add(base, "bass", R2, spb * 2, 0.6);
+    else if (st === "bossa") { add(base, "bass", R2, 3, 0.85); add(base + 3, "bass", F2, 1, 0.55); add(base + 4, "bass", F2, 3, 0.7); add(base + 8, "bass", R2, 3, 0.8); add(base + 11, "bass", F2, 1, 0.55); add(base + 12, "bass", F2, 3, 0.7); }
     else if (st === "march") { for (var kb = 0; kb < spb; kb += 2) add(base + kb, "bass", kb === 6 || kb === 14 ? R2 + 12 : R2, 1.6, kb % 4 === 0 ? 0.9 : 0.62); }
     /* piano */
     var voice = ch.concat([rt + 4]);
@@ -2573,6 +2714,7 @@ function buildLoop(name) {
     else if (st === "jazz") { [2, 6, 7, 10, 14].forEach(function (k) { if (r() < 0.45) voice.forEach(function (c) { add(base + k, "piano", noteOf(sc, c, 3), 2, 0.4); }); }); }
     else if (st === "waltz") { [4, 8].forEach(function (k) { ch.slice(0, 3).forEach(function (c) { add(base + k, "piano", noteOf(sc, c, 4), 3, 0.32); }); }); }
     else if (st === "ambient" && b % 2 === 0) ch.forEach(function (c) { add(base, "piano", noteOf(sc, c, 3), 12, 0.3); });
+    else if (st === "bossa") { [0, 3, 6, 10, 12].forEach(function (k) { voice.forEach(function (c) { add(base + k, "piano", noteOf(sc, c, 3), 2, 0.3); }); }); }
     else if (st === "march" && sec !== 2) [3, 11].forEach(function (k) { ch.forEach(function (c) { add(base + k, "piano", noteOf(sc, c, 3), 1, 0.3); }); });
     /* koto */
     if (st === "ambient") { for (var k = 0; k < spb; k += 2) add(base + k, "koto", noteOf(sc, ch[0] + [0, 1, 2, 3, 4, 3, 2, 1][(k / 2) % 8], 4), 3, 0.5); }
@@ -2583,6 +2725,8 @@ function buildLoop(name) {
     else if (st === "waltz" && b % 2 === 0) add(base, "koto", noteOf(sc, ch[2] + n, 4), 6, 0.35);
     else if (st === "march" && (b % 4 === 3 || sec === 2)) { for (var k8 = 0; k8 < 8; k8++) add(base + 8 + k8, "koto", noteOf(sc, ch[0] + k8, 3), 1, 0.3 + k8 * 0.05); }
     if (st === "march" && sec === 2) { add(base, "pad", noteOf(sc, rt + n, 4), spb, 0.5); [2, 6, 10, 14].forEach(function (k) { add(base + k, "shamisen", noteOf(sc, ch[1] + n, 3), 1, 0.5); }); }
+    if (st === "bossa" && b % 2 === 1) [2, 5, 9, 14].forEach(function (k, j) { add(base + k, "box", noteOf(sc, ch[j % 3] + 2 * n, 4), 1, 0.32); });
+    if (st === "bossa" && b % 4 === 3) { for (var k9 = 8; k9 < 16; k9++) add(base + k9, "koto", noteOf(sc, 2 * n + 4 - (k9 - 8), 3), 1, 0.3); }
     if (st === "march" && b % 2 === 1) [5, 13].forEach(function (k) { if (r() < 0.7) add(base + k, "box", noteOf(sc, ch[Math.floor(r() * 3)] + 2 * n, 4), 1, 0.35); });
     /* shamisen backing */
     if (st === "matsuri") [2, 6, 10, 14].forEach(function (k) { add(base + k, "shamisen", noteOf(sc, ch[Math.floor(r() * 3)] + n, 3), 1, 0.55); });
@@ -2688,6 +2832,8 @@ function sfx(name, arg) {
     else if (name === "shake") { for (var k = 0; k < 7; k++) DRUM.shaker(t + k * 0.07, 2.2, out); DRUM.wood(t + 0.55, 0.8, out); }
     else if (name === "paper") { g = gainN(0); n = noiseSrc(t, t + 0.3); f = biq("bandpass", 2400, 0.7); n.connect(f); f.connect(g); g.connect(out); env(g, t, 0.01, 0.25, 0.2); }
     else if (name === "grains") { for (var j = 0; j < 22; j++) { var tt = t + j * 0.18 + Math.random() * 0.1; DRUM.wood(tt, 0.25 + Math.random() * 0.25, out); } }
+    else if (name === "bubble") { var bf = 500 + ((arg || 0) % 8) * 90; g = gainN(0); var bo = osc("sine", bf, t, t + 0.16); bo.frequency.exponentialRampToValueAtTime(bf * 2.2, t + 0.07); bo.connect(g); g.connect(out); env(g, t, 0.003, 0.25, 0.1); var g4 = gainN(0), bn = noiseSrc(t + 0.07, t + 0.12), bh2 = biq("highpass", 4000); bn.connect(bh2); bh2.connect(g4); g4.connect(out); env(g4, t + 0.07, 0.001, 0.12, 0.03); }
+    else if (name === "frost") { [96, 100, 103, 108, 103].forEach(function (m, k) { INST.bell(t + k * 0.07, mtof(m), 1, 0.22, out); }); g = gainN(0); n = noiseSrc(t, t + 1.4); f = biq("highpass", 6000); n.connect(f); f.connect(g); g.connect(out); env(g, t, 0.2, 0.08, 1.1); }
     else if (name === "press") { g = gainN(0); var po = osc("sawtooth", 55, t, t + 4.2); po.frequency.exponentialRampToValueAtTime(260, t + 3.8); f = biq("lowpass", 300, 4); f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(1600, t + 3.8); po.connect(f); f.connect(g); g.connect(out); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.08, t + 0.6); g.gain.linearRampToValueAtTime(0.12, t + 3.6); g.gain.linearRampToValueAtTime(0.0001, t + 4.1); }
     else if (name === "gulp") { var gf = 420 + (arg || 0) * 120; g = gainN(0); var go = osc("sine", gf * 0.6, t, t + 0.18); go.frequency.exponentialRampToValueAtTime(gf, t + 0.09); go.connect(g); g.connect(out); env(g, t, 0.004, 0.22, 0.13); }
     else if (name === "hiss") { g = gainN(0); n = noiseSrc(t, t + 1.8); f = biq("highpass", 2500); f.frequency.setValueAtTime(5000, t); f.frequency.exponentialRampToValueAtTime(1200, t + 1.6); n.connect(f); f.connect(g); g.connect(out); env(g, t, 0.02, 0.28, 1.5); DRUM.wood(t + 1.5, 0.6, out); }
